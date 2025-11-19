@@ -2,6 +2,11 @@ package parrot;
 
 public class Parrot {
 
+    private static final double BASE_SPEED = 12.0;
+    private static final double LOAD_FACTOR = 9.0;
+    private static final double MAX_NORWEGIAN_SPEED = 24.0;
+    private static final double MIN_SPEED = 0.0;
+
     private final ParrotTypeEnum type;
     private final int numberOfCoconuts;
     private final double voltage;
@@ -23,35 +28,24 @@ public class Parrot {
     }
 
     private double calculateEuropeanSpeed() {
-        return getBaseSpeed();
+        return BASE_SPEED;
     }
 
     private double calculateAfricanSpeed() {
-        double speed = getBaseSpeed() - (getLoadFactor() * numberOfCoconuts);
-        return Math.max(0, speed);
+        double coconutWeightPenalty = LOAD_FACTOR * numberOfCoconuts;
+        double speedAfterPenalty = BASE_SPEED - coconutWeightPenalty;
+        return Math.max(MIN_SPEED, speedAfterPenalty);
     }
 
     private double calculateNorwegianBlueSpeed() {
         if (isNailed) {
-            return 0;
+            return MIN_SPEED;
         }
-        return calculateVoltageAdjustedSpeed();
-    }
 
-    private double calculateVoltageAdjustedSpeed() {
-        return Math.min(24.0, voltage * getBaseSpeed());
-    }
+        double voltageGeneratedSpeed = voltage * BASE_SPEED;
+        double limitedSpeed = Math.min(MAX_NORWEGIAN_SPEED, voltageGeneratedSpeed);
 
-    private double getBaseSpeed(double voltage) {
-        return Math.min(24.0, voltage * getBaseSpeed());
-    }
-
-    private double getLoadFactor() {
-        return 9.0;
-    }
-
-    private double getBaseSpeed() {
-        return 12.0;
+        return limitedSpeed;
     }
 
     public String getCry() {
